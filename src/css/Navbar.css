@@ -1,0 +1,501 @@
+/* --- Global Font Imports --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@700&display=swap');
+
+/* --- Body Base --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f4f7f9;
+    min-height: 200vh;
+    /* For scroll testing */
+}
+
+/* --- 1. Navbar Container & Scroll Effect --- */
+.navbar-container {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    /* --- FIX: Consistent padding to prevent layout jump --- */
+    /* This creates a stable "slot" for the navbar to live in. */
+    padding: 0.75rem 0;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+
+    /* --- FIX: Use negative margin to fill container's padding initially --- */
+    margin: -0.75rem auto 0 auto;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    padding: 1.25rem 2rem;
+
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* --- FLOATING GLASS EFFECT ON SCROLL --- */
+.navbar-container.scrolled .navbar-content {
+    /* --- FIX: Revert margin to center the pill within the container --- */
+    margin: 0 auto;
+    width: 95%;
+    max-width: 1400px;
+    padding: 0.75rem 2rem;
+
+    /* Enhanced glass effect */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 50px;
+    /* Pill shape */
+
+    /* Gradient border */
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    /* border-image: linear-gradient(135deg, rgba(255, 103, 31, 0.5), rgba(255, 255, 255, 0.5), rgba(19, 136, 8, 0.5)) 1; */
+
+    /* Soft shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+/* --- 2. Navbar Content Sections --- */
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.navbar-left {
+    justify-content: flex-start;
+}
+
+.navbar-right {
+    justify-content: flex-end;
+}
+
+.navbar-center {
+    flex: 2;
+    text-align: center;
+}
+
+
+/* --- Logo --- */
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    font-family: "Titillium Web", sans-serif;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #FF671F, #000080, #138808);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* --- Desktop Navigation Links --- */
+.navbar-center {
+    display: none;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FF671F;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: #FF671F;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 50%;
+}
+
+
+/* --- Icons --- */
+.icon-button,
+.menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.icon-button svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.icon-button:hover {
+    background-color: rgba(255, 103, 31, 0.1);
+    color: #FF671F;
+}
+
+/* --- 3. Mobile Navigation --- */
+.menu-toggle {
+    z-index: 1002;
+}
+
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(30px) saturate(120%);
+    -webkit-backdrop-filter: blur(30px) saturate(120%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.close-menu-btn {
+    position: absolute;
+    top: 2.2rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.mobile-nav-links a {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: color 0.3s ease;
+}
+
+.mobile-nav-overlay.active .mobile-nav-links a {
+    animation: fadeInLink 0.5s ease forwards;
+}
+
+/* Staggered animation delay for links */
+.mobile-nav-links a:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.mobile-nav-links a:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.mobile-nav-links a:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.mobile-nav-links a:nth-child(4) {
+    animation-delay: 0.5s;
+}
+
+.mobile-nav-links a:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+.mobile-nav-links a:nth-child(6) {
+    animation-delay: 0.7s;
+}
+
+.mobile-nav-links a:nth-child(7) {
+    animation-delay: 0.8s;
+}
+
+.mobile-nav-links a:hover {
+    color: #FF671F;
+}
+
+@keyframes fadeInLink {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 4. Responsive Design --- */
+@media(min-width: 1024px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .navbar-center {
+        display: block;
+    }
+}
+
+/* --- 5. Glass Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+    from {
+        background: rgba(0, 0, 0, 0);
+    }
+
+    to {
+        background: rgba(0, 0, 0, 0.4);
+    }
+}
+
+.modal-content {
+    position: relative;
+    padding: 2rem 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+
+    /* Enhanced glass effect */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+
+    color: #fff;
+    animation: slideInModal 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideInModal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Search Modal Specific Styles --- */
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.search-modal-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    padding: 14px 16px 14px 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.search-input-wrapper input:focus {
+    outline: none;
+    border-color: rgba(255, 103, 31, 0.8);
+}
+
+.search-suggestions {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-suggestions p {
+    margin: 0 0 10px 0;
+    font-weight: 500;
+}
+
+.search-suggestions span {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-suggestions span:hover {
+    background: rgba(255, 103, 31, 0.5);
+}
+
+/* --- Profile Modal Specific Styles --- */
+.profile-modal-content {
+    text-align: center;
+}
+
+.user-email {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    word-break: break-all;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.profile-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.profile-action-btn.logout-btn {
+    border-color: rgba(231, 76, 60, 0.5);
+    background: rgba(231, 76, 60, 0.2);
+}
+
+.profile-action-btn.logout-btn:hover {
+    background: rgba(231, 76, 60, 0.4);
+}
+
+@media(max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .icon-button svg {
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+
+    .navbar-content {
+        padding: 0.75rem 1rem;
+    }
+}
+/* --- Favourites & Cart Badge --- */
+.favourites-btn,
+.cart-btn {
+  position: relative;
+}
+
+.favourites-btn .badge,
+.cart-btn .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #FF671F; /* AnandUtsav orange */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 50%;
+  padding: 2px 6px;
+  line-height: 1;
+  min-width: 18px;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
